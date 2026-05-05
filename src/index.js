@@ -11,4 +11,14 @@ async function retrieveWeather(location) {
   }
 }
 
-console.log(retrieveWeather("london"));
+function searchLocation() {
+  const subBtn = document.querySelector("button");
+  const searchInput = document.querySelector("#location");
+
+  subBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    console.log(retrieveWeather(searchInput.value));
+  });
+}
+
+searchLocation();
