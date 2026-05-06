@@ -1,3 +1,5 @@
+import "./style.css";
+
 async function retrieveWeather(location) {
   try {
     const response = await fetch(
