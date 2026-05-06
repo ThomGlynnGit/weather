@@ -11,33 +11,35 @@
         <h1>Weather</h1>
       </div>
       <form action="get">
-        <label for="location"></label>
-        <input type="text" name="location" id="location" />
-        <button>Submit</button>
+        <label for="location">Location: </label>
+        <div class="wrapper">
+          <input type="text" name="location" id="location" />
+          <button>Search</button>
+        </div>
       </form>
-      <div class="card">
-        <h2 class="header"></h2>
-        <p class="content"></p>
+      <div class="card data">
+        <h2 class="header">Temperature</h2>
+        <p class="content" id="temp"></p>
       </div>
-      <div class="card">
-        <h2 class="header"></h2>
-        <p class="content"></p>
+      <div class="card data long">
+        <h2 class="header">Conditions</h2>
+        <p class="content" id="cond"></p>
       </div>
-      <div class="card">
-        <h2 class="header"></h2>
-        <p class="content"></p>
+      <div class="card data">
+        <h2 class="header">Humidity</h2>
+        <p class="content" id="humi"></p>
       </div>
-      <div class="card">
-        <h2 class="header"></h2>
-        <p class="content"></p>
+      <div class="card data long">
+        <h2 class="header">Description</h2>
+        <p class="content" id="desc"></p>
       </div>
-      <div class="card">
-        <h2 class="header"></h2>
-        <p class="content"></p>
+      <div class="card data">
+        <h2 class="header">Windspeed</h2>
+        <p class="content" id="wind"></p>
       </div>
-      <div class="card">
-        <h2 class="header"></h2>
-        <p class="content"></p>
+      <div class="card data long">
+        <h2 class="header">Sunset</h2>
+        <p class="content" id="suns"></p>
       </div>
     </div>
   </body>

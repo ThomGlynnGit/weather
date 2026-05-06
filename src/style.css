@@ -1,3 +1,80 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.card {
+  background-color: rgba(217, 255, 255, 0.3);
+  width: 90%;
+  height: 85%;
+  border-radius: 15px;
+  border-style: groove;
+  border-color: aqua;
+}
+
 .title {
-  color: red;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2em;
+}
+
+.data {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.long > p {
+  font-size: 1.2em;
+}
+
+h2 {
+  font-size: 1.5em;
+}
+
+p {
+  font-size: 1.7em;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-size: 1.5em;
+}
+
+.wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+input {
+  width: 20rem;
+  font-size: 1.2em;
+}
+
+button {
+  height: 1.9em;
+  padding: 2px;
+  background-color: rgb(217, 255, 255);
+  border-radius: 5px;
+  border-width: 1px;
+}
+
+.container {
+  display: grid;
+  grid-template: 0.5fr repeat(3, 1fr) / 1.5fr 2fr;
+  width: 100vw;
+  height: 100vh;
+  padding: 10px;
+  justify-items: center;
+  align-items: center;
 }
