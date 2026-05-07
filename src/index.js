@@ -39,10 +39,15 @@ async function searchLocation() {
       e.preventDefault();
 
       console.log(retrieveWeather(searchInput.value));
-      retrieveWeather(searchInput.value).then((result) => {
-        renderValues(result);
-        subBtn.disabled = false;
-      });
+      retrieveWeather(searchInput.value)
+        .then((result) => {
+          renderValues(result);
+          subBtn.disabled = false;
+        })
+        .catch(() => {
+          locationError.textContent = "Please enter a valid location";
+          subBtn.disabled = false;
+        });
     }
   });
 }
