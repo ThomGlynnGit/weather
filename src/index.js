@@ -16,15 +16,34 @@ async function retrieveWeather(location) {
 async function searchLocation() {
   const subBtn = document.querySelector("button");
   const searchInput = document.querySelector("#location");
+  const locationError = document.querySelector(".wrapper + span.error");
+
+  searchInput.addEventListener("input", () => {
+    if (searchInput.validity.valid) {
+      locationError.textContent = ""; // Remove the message content
+      locationError.className = "error"; // Removes the `active` class
+    } else {
+      // If there is still an error, show the correct error
+      showError();
+    }
+  });
 
   subBtn.addEventListener("click", (e) => {
-    subBtn.disabled = true;
-    e.preventDefault();
-    console.log(retrieveWeather(searchInput.value));
-    retrieveWeather(searchInput.value).then((result) => {
-      renderValues(result);
-      subBtn.disabled = false;
-    });
+    if (!searchInput.validity.valid) {
+      // display an appropriate error message
+      showError();
+      // prevent form submission
+      e.preventDefault();
+    } else {
+      subBtn.disabled = true;
+      e.preventDefault();
+
+      console.log(retrieveWeather(searchInput.value));
+      retrieveWeather(searchInput.value).then((result) => {
+        renderValues(result);
+        subBtn.disabled = false;
+      });
+    }
   });
 }
 
@@ -78,6 +97,24 @@ function changeSunset(suns) {
   const sunsetText = document.querySelector("#suns");
 
   sunsetText.textContent = suns;
+}
+
+function showError() {
+  const location = document.getElementById("location");
+  const locationError = document.querySelector(".wrapper + span.error");
+
+  if (location.validity.valueMissing) {
+    // If empty
+    locationError.textContent = "You need to enter a location.";
+  } else if (location.validity.typeMismatch) {
+    // If it's not valid text,
+    locationError.textContent = "Entered value needs to be text.";
+  } else if (location.validity.tooShort) {
+    // If the value is too short,
+    locationError.textContent = `Location should be at least ${location.minLength} characters; you entered ${location.value.length}.`;
+  }
+  // Add the `active` class
+  locationError.className = "error active";
 }
 
 searchLocation();

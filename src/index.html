@@ -10,12 +10,19 @@
       <div class="card title">
         <h1>Weather</h1>
       </div>
-      <form action="get">
+      <form novalidate>
         <label for="location">Location: </label>
         <div class="wrapper">
-          <input type="text" name="location" id="location" />
+          <input
+            type="text"
+            name="location"
+            id="location"
+            required
+            minlength="2"
+          />
           <button>Search</button>
         </div>
+        <span class="error" aria-live="polite"></span>
       </form>
       <div class="card data">
         <h2 class="header">Temperature</h2>
