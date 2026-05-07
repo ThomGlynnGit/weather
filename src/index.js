@@ -60,6 +60,7 @@ function renderValues(dataObject) {
   changeDescription(dataObject.days[0].description);
   changeWind(dataObject.days[0].windspeed);
   changeSunset(dataObject.days[0].sunset);
+  changeBackground(dataObject.days[0].temp);
 }
 
 function changeTitle(location) {
@@ -102,6 +103,16 @@ function changeSunset(suns) {
   const sunsetText = document.querySelector("#suns");
 
   sunsetText.textContent = suns;
+}
+
+function changeBackground(temp) {
+  const body = document.querySelector("body");
+
+  if (temp < 60) {
+    body.style.backgroundColor = "rgb(3,93," + temp * 2 + ")";
+  } else {
+    body.style.backgroundColor = "rgb(" + temp * 2 + ",3,28)";
+  }
 }
 
 function showError() {
